@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <!-- La pera de goma rosada de la portada de Adrenaline -->
+  <defs>
+    <!-- Volumen del cuerpo: luz arriba a la izquierda, sombra abajo a la derecha -->
+    <radialGradient id="body" cx="0.38" cy="0.22" r="0.85">
+      <stop offset="0" stop-color="#fbf4f5"/>
+      <stop offset="0.35" stop-color="#eedde1"/>
+      <stop offset="0.7" stop-color="#dcc3ca"/>
+      <stop offset="1" stop-color="#bc9ca5"/>
+    </radialGradient>
+
+    <!-- Reflejo lateral a lo largo de la boquilla -->
+    <linearGradient id="nozzle" x1="0" x2="1">
+      <stop offset="0" stop-color="#b8969e" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="0.75" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#9c7b84" stop-opacity="0.5"/>
+    </linearGradient>
+
+    <linearGradient id="cap" x1="0" x2="1">
+      <stop offset="0" stop-color="#c7a8af"/>
+      <stop offset="0.4" stop-color="#f1e3e6"/>
+      <stop offset="1" stop-color="#b3939b"/>
+    </linearGradient>
+
+    <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="nozzleMask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="500">
+      <rect x="160" y="240" width="80" height="250" fill="url(#fadeTop)"/>
+    </mask>
+
+    <clipPath id="clip">
+      <path id="shape" d="M200 30
+        C 272 30 310 84 310 145
+        C 310 200 276 232 246 256
+        C 230 270 224 294 221 330
+        L 212 468
+        Q 200 482 188 468
+        L 179 330
+        C 176 294 170 270 154 256
+        C 124 232 90 200 90 145
+        C 90 84 128 30 200 30 Z"/>
+    </clipPath>
+
+    <!-- Grano de foto impresa -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" result="specks"
+        values="0 0 0 0 0.55  0 0 0 0 0.42  0 0 0 0 0.46  0 0 0 -0.9 0.55"/>
+      <feComposite in="specks" in2="SourceGraphic" operator="in" result="masked"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="masked"/></feMerge>
+    </filter>
+
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <!-- Sombra difusa sobre el papel -->
+  <ellipse cx="400" cy="380" rx="175" ry="62" fill="#d4ccd7" opacity="0.6" filter="url(#soft)"
+           transform="rotate(-38 400 380)"/>
+<g transform="translate(330 250) rotate(40) translate(-200 -235)" filter="url(#grain)">
+    <!-- Cuerpo -->
+    <use href="#shape" fill="url(#body)"/>
+
+    <g clip-path="url(#clip)">
+      <!-- Boquilla -->
+      <rect x="172" y="240" width="56" height="250" fill="url(#nozzle)" mask="url(#nozzleMask)"/>
+
+      <!-- Estrías de la parte de arriba: un surco oscuro y un filo de luz debajo -->
+      <g fill="none" stroke-linecap="round">
+        <g stroke="#a8878f" stroke-opacity="0.45" stroke-width="3" filter="url(#blur3)">
+          <path d="M112 74 Q200 98 288 74"/>
+          <path d="M101 98 Q200 126 299 98"/>
+          <path d="M97 122 Q200 152 303 122"/>
+          <path d="M98 146 Q200 178 302 146"/>
+        </g>
+        <g stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.5" filter="url(#blur3)">
+          <path d="M114 81 Q200 105 286 81"/>
+          <path d="M103 105 Q200 133 297 105"/>
+          <path d="M99 129 Q200 159 301 129"/>
+          <path d="M100 153 Q200 185 300 153"/>
+        </g>
+      </g>
+
+      <!-- Brillo principal y sombra del lado opuesto -->
+      <ellipse cx="160" cy="110" rx="46" ry="62" fill="#ffffff" opacity="0.35" filter="url(#soft)"/>
+      <ellipse cx="292" cy="190" rx="40" ry="90" fill="#8f6f78" opacity="0.35" filter="url(#soft)"/>
+      <!-- Destello donde el cuerpo se cierra en la boquilla -->
+      <ellipse cx="172" cy="262" rx="7" ry="22" fill="#ffffff" opacity="0.6" filter="url(#blur3)"
+               transform="rotate(-25 172 262)"/>
+    </g>
+
+    <!-- Tapa de arriba con su anillo -->
+    <rect x="168" y="18" width="64" height="26" rx="11" fill="url(#cap)"/>
+    <ellipse cx="200" cy="20" rx="28" ry="7" fill="#efe1e4"/>
+    <ellipse cx="200" cy="20" rx="20" ry="4" fill="#c4a5ac" opacity="0.6"/>
+    <path d="M170 36 Q200 44 230 36" fill="none" stroke="#a8878f" stroke-opacity="0.5" stroke-width="2"/>
+  </g>
+</svg>

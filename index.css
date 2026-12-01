@@ -1,0 +1,247 @@
+/* Ribbon 131 (la letra del logo de Adrenaline).
+   Usa la que tengas instalada en el sistema, o el archivo en fonts/ si lo pones ahí. */
+@font-face {
+    font-family: "Ribbon 131";
+    src: local("Ribbon131 BT"), local("Ribbon131BT-Bold"), local("Ribbon131 Bd BT"),
+         local("Ribbon 131"), local("Ribbon131"),
+         url("fonts/ribbon131.woff2") format("woff2"),
+         url("fonts/ribbon131.ttf") format("truetype");
+    font-display: swap;
+}
+
+/* Paleta sacada de la portada de Adrenaline (Deftones, 1995) */
+:root {
+    --paper:  #f4f0f1; /* el fondo blanco rosado de la foto */
+    --haze:   #e4dde3; /* la sombra lila-gris bajo la pera */
+    --blush:  #dcc5cb; /* el cuerpo de la pera de goma */
+    --mauve:  #a8878f; /* las sombras de la pera */
+    --teal:   #5a9a86; /* el logo "deftones" */
+    --teal-ink: #3d7866; /* el mismo verde, más oscuro para texto pequeño */
+    --plum:   #4a3f45; /* texto principal */
+
+    --script: "Ribbon 131", "Instrument Serif", Georgia, serif;
+    --body: "Hanken Grotesk", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse 55% 45% at 70% 40%, rgba(220, 197, 203, 0.55), transparent 70%),
+        radial-gradient(ellipse 70% 40% at 65% 85%, var(--haze), transparent 70%),
+        var(--paper);
+    color: var(--plum);
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Grano de impresión, como la foto de la portada */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.66  0 0 0 0 0.53  0 0 0 0 0.56  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+a { color: var(--teal-ink); }
+
+a:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* ---------- Cabecera ---------- */
+
+.site-header {
+    padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 5vw, 4rem) 0;
+}
+
+.mark {
+    font-family: var(--script);
+    font-style: italic;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1;
+    color: var(--teal);
+    text-decoration: none;
+}
+
+/* ---------- Layout ---------- */
+
+.layout {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 4rem) 4rem;
+    max-width: 1320px;
+}
+
+/* ---------- Módulos ---------- */
+
+.modules ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+    position: sticky;
+    top: 2rem;
+}
+
+.module-link {
+    display: grid;
+    padding: 0.75rem 1rem;
+    border-left: 2px solid transparent;
+    color: var(--plum);
+    text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.module-link:hover { background: rgba(220, 197, 203, 0.35); }
+
+.module-link[aria-current="page"] {
+    border-left-color: var(--teal);
+    background: rgba(220, 197, 203, 0.5);
+}
+
+.module-name { font-weight: 600; }
+
+.module-count {
+    font-size: 0.875rem;
+    color: var(--mauve);
+}
+
+/* ---------- Escenario ---------- */
+
+.stage { outline: none; }
+
+.stage-title {
+    margin: 0 0 1.5rem;
+    font-family: var(--script);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+    line-height: 1;
+    color: var(--teal);
+}
+
+.video {
+    margin: 0 0 3rem;
+    max-width: 960px;
+}
+
+.frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--blush);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.8) inset,
+        0 30px 60px -25px rgba(168, 135, 143, 0.55),
+        0 12px 30px -18px rgba(74, 63, 69, 0.35);
+}
+
+.frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video figcaption {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.video h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.video figcaption a {
+    font-size: 0.9375rem;
+    text-underline-offset: 0.3em;
+}
+
+/* ---------- Módulo vacío ---------- */
+
+/* La pera de la portada ocupa el hueco del video; el aviso va abajo a la izquierda */
+.empty {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 960px;
+    aspect-ratio: 16 / 9;
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border: 1px solid var(--haze);
+    border-radius: 14px;
+    background: #f8f4f5;
+}
+
+.empty::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -6% -4% -6% 22%;
+    background: url("assets/bulb.svg") no-repeat center / contain;
+}
+
+.empty p { margin: 0; font-size: 1.125rem; max-width: 26ch; }
+
+.empty .hint {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    color: #7d6369;
+    max-width: 34ch;
+}
+
+code {
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--haze);
+    color: var(--plum);
+}
+
+/* ---------- Móvil ---------- */
+
+@media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+
+    .modules ol {
+        position: static;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+    }
+
+    .module-link {
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+        padding: 0.6rem 0.75rem;
+    }
+
+    .module-link[aria-current="page"] { border-bottom-color: var(--teal); }
+
+    .empty { aspect-ratio: 4 / 5; }
+    .empty::before { inset: -8% -20% 22% -10%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .module-link { transition: none; }
+}

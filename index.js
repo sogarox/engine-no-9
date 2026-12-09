@@ -14,7 +14,9 @@ const MODULES = [
     },
     {
         title: "Módulo 2",
-        videos: [],
+        videos: [
+            { title: "Sesión 4", vimeoId: "1251938470", hash: "01f92befb4" },
+        ],
     },
     {
         title: "Módulo 3",
